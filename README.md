@@ -2,6 +2,6 @@
 
 Live application: https://folio-classroom-039.vercel.app/
 
-This repository currently contains **only a partial recovery** of the existing Vercel deployment. It is **not yet a complete buildable source tree**. The files under `src/` were recovered from deployment `dpl_TDrG951vuLyUbDCtf1Qm3fzjyi8k`.
+This repository contains the 14 source files recovered from Vercel deployment `dpl_TDrG951vuLyUbDCtf1Qm3fzjyi8k`, under `src/`.
 
-Missing source files, including the main application and styles, still need to be recovered before using this repository for production deployments. Do not connect automatic production deployment to this incomplete repository.
+The source was recovered from a deployment snapshot. Environment variables, external services, and any files not included in that snapshot may still need to be configured separately. The GitHub upload alone does not change the existing Vercel deployment.

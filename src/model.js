@@ -22,4 +22,14 @@ async function rewrite(x,subject,progress){
  let result=await engine(prompt,{max_new_tokens:43,num_beams:2,repetition_penalty:1.12})
  let out=result[0].generated_text.trim().replace(/^question: */i,'')
  if(/water cycle/i.test(subject)&&x.evidence){
- out=out.replace(/^What is the name¶»§q«^
+ out=out.replace(/^What is the name of the (plant|water|liquid water|ice) that /i,'What process occurs when '+('$1')+' ').replace('when plant releases','when a plant releases')
+ if(!/process|occurs|happens|changes|called/i.test(out))continue
+ const target=words(x.evidence).filter(w=>!['process','which','water',x.a.toLowerCase()].includes(w))
+ if(!target.filter(w=>out.toLowerCase().includes(w.slice(0,5))).length)continue
+ }
+ if(/is a liquid\?|name of the plant that|is a water|following:/i.test(out))continue
+ const terms=new Set(words(out)),same=[...terms].filter(w=>known.has(w))
+ if(out.endsWith('?')&&out.length>13&&out.toLowerCase()!==x.q.toLowerCase()&&!out.toLowerCase().includes(x.a.toLowerCase())&&same.length>=2&&same.length>=terms.size*.7&&!out.includes('_'))return out
+ }
+ return ''
+}

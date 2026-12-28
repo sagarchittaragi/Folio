@@ -21,6 +21,6 @@ function practice(s,status){
  }else if(x.a.length>2&&!x.a.includes('/'))y.h+=' First letter: '+x.a[0].toUpperCase()+'.'
  return [y]
  })
- return {...s,title:'Practice Â· '+s.title,c:{...s.c,hints:true,count:qs.length},qs}
+ return {...s,title:'Practice · '+s.title,c:{...s.c,hints:true,count:qs.length},qs}
 }
 if(typeof module!=='undefined')module.exports={assess,practice,publicSheet}
